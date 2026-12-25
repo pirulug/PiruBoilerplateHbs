@@ -1,14 +1,5 @@
 {
   "presets": [
-    [
-      "@babel/preset-env",
-      {
-        "useBuiltIns": "usage",
-        "corejs": 2
-      }
-    ]
-  ],
-  "plugins": [
-    "@babel/syntax-dynamic-import"
+    "@babel/preset-env"
   ]
 }

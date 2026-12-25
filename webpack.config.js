@@ -22,8 +22,8 @@ module.exports = {
   output: {
     path: Path.join(opts.rootDir, "dist"),
     pathinfo: opts.devBuild,
-    filename: "js/[name].js",
-    chunkFilename: "js/[name].js",
+    filename: "assets/js/[name].js",
+    chunkFilename: "assets/js/[name].js",
   },
   performance: { hints: false },
   optimization: {
@@ -43,15 +43,15 @@ module.exports = {
     new CleanWebpackPlugin(),
     // Extract css files to seperate bundle
     new MiniCssExtractPlugin({
-      filename: "css/app.css",
-      chunkFilename: "css/app.css",
+      filename: "assets/css/app.css",
+      chunkFilename: "assets/css/app.css",
     }),
     // Copy fonts and images to dist
     new CopyWebpackPlugin({
       patterns: [
-        { from: "src/fonts", to: "fonts" },
-        { from: "src/libs", to: "libs" },
-        { from: "src/img", to: "img" },
+        { from: "src/fonts", to: "assets/fonts" },
+        { from: "src/libs", to: "assets/libs" },
+        { from: "src/img", to: "assets/img" },
       ],
     }),
     // HBS to html
@@ -93,10 +93,22 @@ module.exports = {
       {
         test: /\.(sa|sc|c)ss$/,
         use: [
-          MiniCssExtractPlugin.loader,
+          {
+            loader: MiniCssExtractPlugin.loader,
+            options: {
+              publicPath: "../../",
+            },
+          },
           "css-loader",
           "postcss-loader",
-          "sass-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: {
+                quietDeps: true,
+              },
+            },
+          },
         ],
       },
       // Load fonts
@@ -104,7 +116,7 @@ module.exports = {
         test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
         type: "asset/resource",
         generator: {
-          filename: "fonts/[name][ext]",
+          filename: "assets/fonts/[name][ext]",
         },
       },
       // Load images
@@ -112,7 +124,7 @@ module.exports = {
         test: /\.(png|jpg|jpeg|gif)(\?v=\d+\.\d+\.\d+)?$/,
         type: "asset/resource",
         generator: {
-          filename: "img/[name][ext]",
+          filename: "assets/img/[name][ext]",
         },
       },
     ],

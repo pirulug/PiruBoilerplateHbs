@@ -1,0 +1,55 @@
+{{#> layouts/main
+  title="Acerca de — PiruBoilerplateHbs"
+  description="Estructura de carpetas y guía de uso del boilerplate"
+  keywords="estructura,guia,handlebars,boilerplate"
+}}
+{{#*inline "styles-block"}}
+{{!-- Estilos personalizados de esta página --}}
+{{/inline}}
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Acerca de</li>
+          </ol>
+        </nav>
+
+        <h1 class="fw-bold mb-3">Estructura del proyecto</h1>
+        <p class="lead text-body-secondary mb-4">
+          Esta página sirve como ejemplo secundario usando el mismo layout base <code>layouts/main</code> sin el bloque <code>header</code>.
+        </p>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Organización de <code>src/</code></h2>
+            <pre class="bg-dark text-light p-3 rounded mb-0 small"><code>src/
+├── fonts/            # Fuentes estáticas
+├── img/              # Imágenes copiadas a dist/img
+├── js/               # Punto de entrada y módulos JS
+├── libs/             # Librerías estáticas adicionales
+├── scss/             # Estilos organizados por capas
+└── views/
+    ├── pages/        # Cada archivo .hbs genera un .html en dist/
+    └── partials/
+        ├── components/  # Componentes reutilizables
+        ├── includes/    # Meta, nav, header, footer
+        └── layouts/     # Plantillas base</code></pre>
+          </div>
+        </div>
+
+        <a class="btn btn-outline-primary" href="index.html">
+          <i class="fa-solid fa-arrow-left me-2"></i>Volver al inicio
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{#*inline "scripts-block"}}
+{{!-- Scripts personalizados de esta página --}}
+{{/inline}}
+{{/layouts/main}}

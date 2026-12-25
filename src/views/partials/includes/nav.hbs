@@ -1,24 +1,53 @@
-<!-- Responsive navbar-->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
   <div class="container">
-    <a class="navbar-brand" href="#!">Start Bootstrap</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="index.html">
+      <i class="fa-solid fa-cubes text-primary"></i>
+      <span>PiruBoilerplateHbs</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+      aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir navegación">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center mb-2 mb-lg-0 gap-lg-1">
         <li class="nav-item">
-          <a class="nav-link" href="#">Home</a>
+          <a class="nav-link" href="index.html">Inicio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#!">About</a>
+          <a class="nav-link" href="index.html#caracteristicas">Características</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#!">Contact</a>
+          <a class="nav-link" href="about.html">Acerca de</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Blog</a>
+          <a class="nav-link" href="https://github.com/pirulug/PiruBoilerplateHbs" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github me-1"></i>GitHub
+          </a>
+        </li>
+        <li class="nav-item dropdown ms-lg-2">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-2"
+            id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Cambiar tema">
+            <i class="fa-solid fa-circle-half-stroke" data-theme-icon-active></i>
+            <span class="d-lg-none">Tema</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="bd-theme">
+            <li>
+              <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light" aria-pressed="false">
+                <i class="fa-solid fa-sun fa-fw"></i>Claro
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark" aria-pressed="false">
+                <i class="fa-solid fa-moon fa-fw"></i>Oscuro
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto" aria-pressed="false">
+                <i class="fa-solid fa-circle-half-stroke fa-fw"></i>Automático
+              </button>
+            </li>
+          </ul>
         </li>
       </ul>
     </div>

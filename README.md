@@ -1,46 +1,97 @@
 <p align="center">
   <br>
-  <img width="400" src="./src/img/logo.png" alt="Awesome Bootstrap Logo">
+  <img width="400" src="./src/img/logo.png" alt="PiruBoilerplateHbs Logo">
   <br>
   <br>
 </p>
 
-<!-- ![Logo GeleBatmHBS](./src/img/logo.png) -->
-
 # PiruBoilerplateHbs
 
-Es una sensilla estructura para plantillas Html estaticos.
+Plantilla base moderna para proyectos web estáticos construida con **Webpack 5**, **Handlebars**, **Bootstrap 5**, **Sass** y **FontAwesome 7**.
 
-## Caracteristicas de GeleBatmHBS
+## Características
 
-* Usa Webpack 5 para automarizar las tareas
-* Esta basado en Sass y handlebars.
-* Compila Hbs y actualiza el navegador con cada cambio
-* Captura errores en Sass, Hbs y Js evitando que gulp se detenga.
-* Crea los sourcemaps de los archivos compilados
+- **Webpack 5** con servidor de desarrollo en vivo (`webpack-dev-server`), source maps y minificación para producción.
+- **Handlebars** con layouts reutilizables, parciales y componentes HTML.
+- **Bootstrap 5.3** con soporte nativo para modo **Claro**, **Oscuro** y **Automático** (`data-bs-theme` + persistencia en `localStorage`).
+- **Sass (Dart Sass)** con arquitectura modular usando `@use`, **PostCSS** y **Autoprefixer**.
+- **FontAwesome 7** integrado directamente en el bundle de estilos.
+- **Babel 8** para escribir JavaScript moderno ES6+.
+- Salida organizada en `dist/` con todos los recursos agrupados en `dist/assets/`.
+
+## Requisitos
+
+- **Node.js** v20 o superior
+- **pnpm** (recomendado) o npm
 
 ## Modo de uso
 
-1. Cree un fork de este repositorio y clonelo en local (o descargue este repositorio por zip).
-2. Ejecute `npm install` (asegurese de tener npm actualizado y Nodejs en v12 como minimo)
-3. Ejecute `npm run build` para compilar sus archivos para produccion
-4. Ejecute `npm run dev` para compilar sus archivos para desarrollo
-5. Ejecute `npm run watch` para escuchar los cambios y compilarlos
-6. Ejecute `npm start` para iniciar servidor local y reflejar cambios al instante
-7. Disfrute
+1. Clona o haz un fork de este repositorio:
+   ```bash
+   git clone https://github.com/pirulug/PiruBoilerplateHbs.git
+   cd PiruBoilerplateHbs
+   ```
+2. Instala las dependencias:
+   ```bash
+   pnpm install
+   ```
+3. Inicia el servidor de desarrollo (puerto `6971` con recarga en vivo):
+   ```bash
+   pnpm start
+   ```
+4. Compila los archivos para producción en `dist/`:
+   ```bash
+   pnpm build
+   ```
 
-## Estructura
+### Scripts disponibles
 
-1. La carpeta **src** contiene la estructura de archivos con la que trabajará
-2. La carpeta **dist** contiene los archivos compilados que deberan llevarse a producción
-3. Para Sass importe sus partials desde `app.scss`, el orden está indicado en el mismo archivo
-4. Para Hbs, la carpeta `pages` contiene las paginas del proyecto y la carpeta `includes` los bloques.
-5. Para Js, la carpeta `modules` contiene los módulos que serán importados desde `app.js`
+- `pnpm start`: levanta `webpack-dev-server` con recarga automática.
+- `pnpm build`: genera el bundle optimizado para producción en `dist/`.
+- `pnpm watch`: compila en modo observación ante cambios.
+- `pnpm beautify`: formatea los archivos HTML generados en `dist/`.
 
-# Caution
+## Estructura del proyecto
 
-problems with this dependency
+```text
+src/
+├── fonts/              # Fuentes estáticas (copiadas a dist/assets/fonts)
+├── img/                # Imágenes (copiadas a dist/assets/img)
+├── js/
+│   ├── app.js          # Punto de entrada principal JS
+│   └── modules/        # Módulos JS (bootstrap.js, theme.js)
+├── libs/               # Librerías estáticas (copiadas a dist/assets/libs)
+├── scss/
+│   ├── app.scss        # Punto de entrada principal SCSS (@use)
+│   ├── 1-variables/
+│   ├── 2-mixins/
+│   ├── 3-components/
+│   ├── 4-layout/
+│   ├── 5-utilities/
+│   ├── 6-vendor/
+│   └── 7-hacks/
+└── views/
+    ├── pages/          # Cada archivo .hbs genera un .html en dist/
+    └── partials/
+        ├── components/ # Componentes reutilizables
+        ├── includes/   # Meta, nav, header y footer
+        └── layouts/    # Plantillas base (main.hbs)
+```
 
-    autoprefixer": "10.4.6" -> Conflict
+### Salida compilada (`dist/`)
 
-    autoprefixer": "10.4.2" -> Very God
+```text
+dist/
+├── index.html
+├── about.html
+└── assets/
+    ├── css/app.css
+    ├── fonts/
+    ├── img/
+    ├── js/app.js
+    └── libs/
+```
+
+## Licencia
+
+Distribuido bajo la licencia [MIT](./LICENSE).
